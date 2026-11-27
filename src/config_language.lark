@@ -9,3 +9,7 @@ NUMBER: /[+-]?\d+\.\d+/
 NAME: /[_a-zA-Z]+/
 %import common.WS
 %ignore WS
+LINE_COMMENT: /--[^\n]*/
+BLOCK_COMMENT: /(?s:#\[.*?\]#)/
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
