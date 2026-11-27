@@ -7,6 +7,9 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest.mock import patch
+import sys
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 
 from main import main
 from parser import parse_text

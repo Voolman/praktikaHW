@@ -26,4 +26,5 @@ def append_value(parent: ET.Element, tag: str, value: object) -> None:
         element = ET.SubElement(parent, "number")
         element.text = format(value, ".15g")
         return
-    raise ValueError(f"Cannot serialize unsupported value: {type(value).__name__}")
+    name = type(value).__name__
+    raise ValueError(f"Cannot serialize unsupported value: {name}")

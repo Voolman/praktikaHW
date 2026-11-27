@@ -1,6 +1,10 @@
 """Tests for the educational configuration language parser."""
 
 import unittest
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 
 from parser import parse_text
 
@@ -13,6 +17,9 @@ class ParserStageThreeTests(unittest.TestCase):
         self.assertEqual(
             parse_text(source), [{"port": 8080.0, "child": {"rate": 1.5}}]
         )
+
+    def test_parses_signed_decimal_values(self) -> None:
+        self.assertEqual(parse_text("1.5 -2.25"), [1.5, -2.25])
 
     def test_comments_are_ignored(self) -> None:
         source = "-- line\n#[ block\ncomment ]# 2.5"
