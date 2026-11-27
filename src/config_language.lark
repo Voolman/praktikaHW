@@ -1,0 +1,11 @@
+start: value+
+?value: NUMBER                 -> number
+      | dictionary
+
+dictionary: "dict" "(" [pair ("," pair)*] ")"
+pair: NAME "=" value
+
+NUMBER: /[+-]?\d+\.\d+/
+NAME: /[_a-zA-Z]+/
+%import common.WS
+%ignore WS
