@@ -1,15 +1,30 @@
-start: value+
+start: statement+
+?statement: var_decl | value
+var_decl: "var" NAME value ";"
+
 ?value: NUMBER                 -> number
       | dictionary
+      | const_expr
 
 dictionary: "dict" "(" [pair ("," pair)*] ")"
 pair: NAME "=" value
+const_expr: "$" expr "$"
+?expr: sum_expr
+?sum_expr: product (ADD_OP product)* -> sum_expr
+?product: atom (MUL_OP atom)*       -> product_expr
+?atom: NUMBER                       -> number
+     | NAME                         -> variable
+     | "abs" "(" expr ")"          -> abs_func
+     | "pow" "(" expr "," expr ")" -> pow_func
+     | "(" expr ")"
 
+ADD_OP: "+" | "-"
+MUL_OP: "*" | "/"
 NUMBER: /[+-]?\d+\.\d+/
 NAME: /[_a-zA-Z]+/
-%import common.WS
-%ignore WS
 LINE_COMMENT: /--[^\n]*/
 BLOCK_COMMENT: /(?s:#\[.*?\]#)/
+%import common.WS
+%ignore WS
 %ignore LINE_COMMENT
 %ignore BLOCK_COMMENT
