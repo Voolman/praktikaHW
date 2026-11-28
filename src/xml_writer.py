@@ -2,28 +2,32 @@
 
 from __future__ import annotations
 
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as element_tree
 
 
 def values_to_xml(values: list[object]) -> str:
     """Convert top-level DSL values into a stable XML document."""
-    root = ET.Element("configuration")
+    root = element_tree.Element("configuration")
     for value in values:
         append_value(root, "value", value)
-    ET.indent(root, space="  ")
-    return ET.tostring(root, encoding="unicode", xml_declaration=True)
+    element_tree.indent(root, space="  ")
+    return element_tree.tostring(
+        root, encoding="unicode", xml_declaration=True
+    )
 
 
-def append_value(parent: ET.Element, tag: str, value: object) -> None:
+def append_value(
+    parent: element_tree.Element, tag: str, value: object
+) -> None:
     """Append one scalar or nested dictionary value to an XML parent."""
     if isinstance(value, dict):
-        element = ET.SubElement(parent, "dict")
+        element = element_tree.SubElement(parent, "dict")
         for key, nested in value.items():
-            entry = ET.SubElement(element, "entry", name=key)
+            entry = element_tree.SubElement(element, "entry", name=key)
             append_value(entry, "value", nested)
         return
     if isinstance(value, (int, float)):
-        element = ET.SubElement(parent, "number")
+        element = element_tree.SubElement(parent, "number")
         element.text = format(value, ".15g")
         return
     name = type(value).__name__

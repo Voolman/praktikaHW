@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<configuration>
+  <dict>
+    <entry name="service">
+      <dict>
+        <entry name="port">
+          <number>8080</number>
+        </entry>
+        <entry name="retries">
+          <number>3</number>
+        </entry>
+        <entry name="backoff">
+          <number>16</number>
+        </entry>
+      </dict>
+    </entry>
+    <entry name="timeout">
+      <dict>
+        <entry name="connect">
+          <number>1.5</number>
+        </entry>
+        <entry name="request">
+          <number>30</number>
+        </entry>
+      </dict>
+    </entry>
+  </dict>
+</configuration>

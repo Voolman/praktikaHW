@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<configuration>
+  <dict>
+    <entry name="school">
+      <dict>
+        <entry name="capacity">
+          <number>480</number>
+        </entry>
+        <entry name="lesson">
+          <dict>
+            <entry name="duration">
+              <number>45</number>
+            </entry>
+            <entry name="break">
+              <number>15</number>
+            </entry>
+          </dict>
+        </entry>
+      </dict>
+    </entry>
+    <entry name="storage">
+      <dict>
+        <entry name="quota_gb">
+          <number>256</number>
+        </entry>
+        <entry name="archive_gb">
+          <number>64</number>
+        </entry>
+      </dict>
+    </entry>
+  </dict>
+</configuration>

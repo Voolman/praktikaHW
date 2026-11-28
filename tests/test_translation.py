@@ -4,7 +4,7 @@ import contextlib
 import io
 import tempfile
 import unittest
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as element_tree
 from pathlib import Path
 from unittest.mock import patch
 import sys
@@ -21,7 +21,7 @@ class TranslationTests(unittest.TestCase):
 
     def test_nested_dictionary_is_serialized(self) -> None:
         values = parse_text("dict(server=dict(port=8080.0), rate=1.5)")
-        document = ET.fromstring(values_to_xml(values))
+        document = element_tree.fromstring(values_to_xml(values))
         self.assertEqual(document.tag, "configuration")
         self.assertEqual(
             document.findtext(".//entry[@name='port']/number"), "8080"
@@ -35,7 +35,9 @@ class TranslationTests(unittest.TestCase):
                 with contextlib.redirect_stdout(output):
                     result = main(["--output", str(target)])
             self.assertEqual(result, 0)
-            self.assertEqual(ET.parse(target).getroot().tag, "configuration")
+            self.assertEqual(
+                element_tree.parse(target).getroot().tag, "configuration"
+            )
             self.assertIn("XML written", output.getvalue())
 
     def test_cli_reports_syntax_errors_and_does_not_write_file(self) -> None:
@@ -47,7 +49,9 @@ class TranslationTests(unittest.TestCase):
                     result = main(["--output", str(target)])
             self.assertEqual(result, 1)
             self.assertFalse(target.exists())
-            self.assertIn("Синтаксическая ошибка", errors.getvalue())
+            self.assertIn(
+                "Синтаксическая ошибка", errors.getvalue()
+            )
 
 
 if __name__ == "__main__":
